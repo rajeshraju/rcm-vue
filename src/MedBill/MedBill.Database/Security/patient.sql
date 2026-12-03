@@ -1,0 +1,2 @@
+﻿CREATE SCHEMA [patient]
+    AUTHORIZATION [dbo];

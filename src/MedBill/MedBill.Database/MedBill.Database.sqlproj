@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>MedBill.Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{0b509f21-6666-47c4-8c11-26cfb60b6873}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>MedBill.Database</RootNamespace>
+    <AssemblyName>MedBill.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="audit\" />
+    <Folder Include="billing\" />
+    <Folder Include="patient\" />
+    <Folder Include="payer\" />
+    <Folder Include="ref\" />
+    <Folder Include="Security\" />
+    <Folder Include="Scripts\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="Security\audit.sql" />
+    <Build Include="Security\billing.sql" />
+    <Build Include="Security\patient.sql" />
+    <Build Include="Security\payer.sql" />
+    <Build Include="Security\ref.sql" />
+    <None Include="Scripts\ScriptsIgnoredOnImport.sql" />
+    <Build Include="audit\PhiAccessLog.sql" />
+    <Build Include="billing\Adjustment.sql" />
+    <Build Include="patient\Coverage.sql" />
+    <Build Include="payer\Payer.sql" />
+    <Build Include="ref\AdjustmentReasonCode.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="billing\Charge.sql" />
+    <Build Include="billing\Claim.sql" />
+    <Build Include="billing\ClaimLine.sql" />
+    <Build Include="billing\ClaimStatusHistory.sql" />
+    <Build Include="billing\Denial.sql" />
+    <Build Include="billing\Encounter.sql" />
+    <Build Include="billing\EncounterDiagnosis.sql" />
+    <Build Include="billing\OutboxMessage.sql" />
+    <Build Include="billing\Payment.sql" />
+    <Build Include="billing\PaymentAllocation.sql" />
+    <Build Include="billing\Provider.sql" />
+    <Build Include="billing\Remittance.sql" />
+    <Build Include="billing\RemittanceClaim.sql" />
+    <Build Include="billing\RemittanceLine.sql" />
+    <Build Include="billing\RemittanceRemark.sql" />
+    <Build Include="patient\Patient.sql" />
+    <Build Include="ref\ClaimStatus.sql" />
+    <Build Include="ref\DiagnosisCode.sql" />
+    <Build Include="ref\FeeSchedule.sql" />
+    <Build Include="ref\FeeScheduleRate.sql" />
+    <Build Include="ref\Modifier.sql" />
+    <Build Include="ref\PlaceOfService.sql" />
+    <Build Include="ref\ProcedureCode.sql" />
+    <Build Include="ref\RemarkCode.sql" />
+  </ItemGroup>
+</Project>
