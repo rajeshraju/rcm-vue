@@ -1,0 +1,17 @@
+# NuGet packages and generated build output
+.vs/*
+**/packages/
+**/.nuget/
+**/bin/
+**/obj/
+*.exe
+*.dll
+*.log
+
+# npm packages and generated package logs
+**/node_modules/
+**/.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

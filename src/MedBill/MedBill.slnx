@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/database/">
+    <Project Path="MedBill.Database/MedBill.Database.sqlproj" Id="0b509f21-6666-47c4-8c11-26cfb60b6873">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="MedBill.Api/MedBill.Api.csproj" />
+    <Project Path="MedBill.Application/MedBill.Application.csproj" />
+    <Project Path="MedBill.Domain/MedBill.Domain.csproj" />
+    <Project Path="MedBill.Infrastructure/MedBill.Infrastructure.csproj" />
+    <Project Path="MedBill.Web/medbill.web.client/medbill.web.client.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+    <Project Path="MedBill.Web/medbill.web.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+    <Project Path="MedBill.Web/MedBill.Web.Server/MedBill.Web.Server.csproj" />
+    <Project Path="MedBill.Worker/MedBill.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="MedBill.Api.IntegrationTests/MedBill.Api.IntegrationTests.csproj" />
+    <Project Path="MedBill.Application.Tests/MedBill.Application.Tests.csproj" />
+    <Project Path="MedBill.Domain.Tests/MedBill.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
